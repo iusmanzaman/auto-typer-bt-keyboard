@@ -52,6 +52,33 @@ A helper script is included for wireless/USB deploy (needs `JAVA_HOME` and `adb`
 .\deploy.ps1 -Device 192.168.1.50:40123     # a specific wireless device
 ```
 
+### Release build
+
+The release build is signed from a keystore referenced by a **`keystore.properties`**
+file in the project root (git-ignored, so it's never published). Create one:
+
+```properties
+storeFile=autotyper-release.keystore
+storePassword=your-store-password
+keyAlias=your-alias
+keyPassword=your-key-password
+```
+
+Generate a keystore with:
+
+```bash
+keytool -genkeypair -v -keystore autotyper-release.keystore \
+  -alias autotyper -keyalg RSA -keysize 2048 -validity 10000
+```
+
+Then build the signed APK (output: `app/build/outputs/apk/release/app-release.apk`):
+
+```bash
+./gradlew assembleRelease
+```
+
+If `keystore.properties` is absent, the release build simply produces an unsigned APK.
+
 ## Pairing with a computer
 
 The phone acts as the **keyboard**, so pairing should be **initiated from the computer**.

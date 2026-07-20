@@ -20,6 +20,11 @@ captures/
 # Local configuration (contains machine-specific SDK path)
 local.properties
 
+# Signing — never commit keystores or their passwords
+keystore.properties
+*.keystore
+*.jks
+
 # OS files
 .DS_Store
 Thumbs.db
